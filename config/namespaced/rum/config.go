@@ -36,6 +36,18 @@ func Configure(p *config.Provider) {
 			TerraformName: "datadog_rum_application",
 		}
 	})
+	p.AddResourceConfigurator("datadog_rum_retention_filters_order", func(r *config.Resource) {
+		// We need to override the default group that upjet generated for
+		// this resource, which would be "datadog"
+		r.Kind = "RUMRetentionFiltersOrder"
+		r.ShortGroup = "datadog"
+		r.References["application_id"] = config.Reference{
+			TerraformName: "datadog_rum_application",
+		}
+		r.References["retention_filter_ids"] = config.Reference{
+			TerraformName: "datadog_rum_retention_filter",
+		}
+	})
 	p.AddResourceConfigurator("datadog_rum_retention_quota", func(r *config.Resource) {
 		// We need to override the default group that upjet generated for
 		// this resource, which would be "datadog"

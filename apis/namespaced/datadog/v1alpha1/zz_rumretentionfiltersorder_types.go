@@ -14,19 +14,6 @@ import (
 )
 
 type RUMRetentionFiltersOrderInitParameters struct {
-
-	// (List of String) RUM retention filter ID list. The order of IDs in this attribute defines the order of RUM retention filters.
-	// RUM retention filter ID list. The order of IDs in this attribute defines the order of RUM retention filters.
-	// +crossplane:generate:reference:type=github.com/upbound/provider-datadog/apis/namespaced/datadog/v1alpha1.RUMRetentionFilter
-	RetentionFilterIds []*string `json:"retentionFilterIds,omitempty" tf:"retention_filter_ids,omitempty"`
-
-	// References to RUMRetentionFilter in datadog to populate retentionFilterIds.
-	// +kubebuilder:validation:Optional
-	RetentionFilterIdsRefs []v2.NamespacedReference `json:"retentionFilterIdsRefs,omitempty" tf:"-"`
-
-	// Selector for a list of RUMRetentionFilter in datadog to populate retentionFilterIds.
-	// +kubebuilder:validation:Optional
-	RetentionFilterIdsSelector *v2.NamespacedSelector `json:"retentionFilterIdsSelector,omitempty" tf:"-"`
 }
 
 type RUMRetentionFiltersOrderObservation struct {
@@ -38,7 +25,7 @@ type RUMRetentionFiltersOrderObservation struct {
 	// (String) The ID of this resource.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (List of String) RUM retention filter ID list. The order of IDs in this attribute defines the order of RUM retention filters.
+	// (List of String) RUM retention filter ID list. The order of IDs in this attribute defines the order of RUM retention filters. Must contain the IDs of all retention filters of the application, including the default ones. Use retentionFilterIds or retentionFilterIdsRefs to choose the order: retentionFilterIdsSelector sorts the matched filters by ID. The order is only applied if the management policies include Update.
 	// RUM retention filter ID list. The order of IDs in this attribute defines the order of RUM retention filters.
 	RetentionFilterIds []*string `json:"retentionFilterIds,omitempty" tf:"retention_filter_ids,omitempty"`
 }
@@ -59,7 +46,7 @@ type RUMRetentionFiltersOrderParameters struct {
 	// +kubebuilder:validation:Optional
 	ApplicationIDSelector *v2.NamespacedSelector `json:"applicationIdSelector,omitempty" tf:"-"`
 
-	// (List of String) RUM retention filter ID list. The order of IDs in this attribute defines the order of RUM retention filters.
+	// (List of String) RUM retention filter ID list. The order of IDs in this attribute defines the order of RUM retention filters. Must contain the IDs of all retention filters of the application, including the default ones. Use retentionFilterIds or retentionFilterIdsRefs to choose the order: retentionFilterIdsSelector sorts the matched filters by ID. The order is only applied if the management policies include Update.
 	// RUM retention filter ID list. The order of IDs in this attribute defines the order of RUM retention filters.
 	// +crossplane:generate:reference:type=github.com/upbound/provider-datadog/apis/namespaced/datadog/v1alpha1.RUMRetentionFilter
 	// +kubebuilder:validation:Optional

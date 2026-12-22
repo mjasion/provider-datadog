@@ -449,26 +449,6 @@ func (mg *RUMRetentionFiltersOrder) ResolveReferences(ctx context.Context, c cli
 	}
 	mg.Spec.ForProvider.RetentionFilterIds = reference.ToPtrValues(mrsp.ResolvedValues)
 	mg.Spec.ForProvider.RetentionFilterIdsRefs = mrsp.ResolvedReferences
-	{
-		m, l, err = apisresolver.GetManagedResource("datadog.upbound.io", "v1alpha1", "RUMRetentionFilter", "RUMRetentionFilterList")
-		if err != nil {
-			return errors.Wrap(err, "failed to get the reference target managed resource and its list for reference resolution")
-		}
-
-		mrsp, err = r.ResolveMultiple(ctx, reference.MultiResolutionRequest{
-			CurrentValues: reference.FromPtrValues(mg.Spec.InitProvider.RetentionFilterIds),
-			Extract:       reference.ExternalName(),
-			Namespace:     mg.GetNamespace(),
-			References:    mg.Spec.InitProvider.RetentionFilterIdsRefs,
-			Selector:      mg.Spec.InitProvider.RetentionFilterIdsSelector,
-			To:            reference.To{List: l, Managed: m},
-		})
-	}
-	if err != nil {
-		return errors.Wrap(err, "mg.Spec.InitProvider.RetentionFilterIds")
-	}
-	mg.Spec.InitProvider.RetentionFilterIds = reference.ToPtrValues(mrsp.ResolvedValues)
-	mg.Spec.InitProvider.RetentionFilterIdsRefs = mrsp.ResolvedReferences
 
 	return nil
 }

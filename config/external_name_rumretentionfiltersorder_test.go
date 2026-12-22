@@ -8,7 +8,10 @@ import (
 	"context"
 	"testing"
 
+	ujconfig "github.com/crossplane/upjet/v2/pkg/config"
 	"github.com/google/go-cmp/cmp"
+	"github.com/terraform-providers/terraform-provider-datadog/datadog"
+	"github.com/terraform-providers/terraform-provider-datadog/datadog/fwprovider"
 )
 
 // The external name starts out as the name of the managed resource. The id must
@@ -47,6 +50,28 @@ func TestRUMRetentionFiltersOrderExternalName(t *testing.T) {
 			}
 			if diff := cmp.Diff(tc.want, want{id: id, externalName: got}, cmp.AllowUnexported(want{})); diff != "" {
 				t.Errorf("id and external name: -want, +got:\n%s", diff)
+			}
+		})
+	}
+}
+
+// The resource always exists, so values in initProvider would never be applied.
+// Upjet leaves identifier fields out of initProvider.
+func TestRUMRetentionFiltersOrderNotInInitProvider(t *testing.T) {
+	cluster, err := GetProvider(datadog.Provider(), fwprovider.New(), false)
+	if err != nil {
+		t.Fatalf("GetProvider(...): unexpected error: %v", err)
+	}
+	namespaced, err := GetProviderNamespaced(datadog.Provider(), fwprovider.New(), false)
+	if err != nil {
+		t.Fatalf("GetProviderNamespaced(...): unexpected error: %v", err)
+	}
+	for scope, p := range map[string]*ujconfig.Provider{"Cluster": cluster, "Namespaced": namespaced} {
+		t.Run(scope, func(t *testing.T) {
+			got := p.Resources["datadog_rum_retention_filters_order"].ExternalName.IdentifierFields
+			want := []string{"application_id", "retention_filter_ids"}
+			if diff := cmp.Diff(want, got); diff != "" {
+				t.Errorf("IdentifierFields: -want, +got:\n%s", diff)
 			}
 		})
 	}
